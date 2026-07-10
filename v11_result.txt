@@ -1,0 +1,41 @@
+Sheets: ['新服务总数总览-总板', '鑫服务完结底表-分板', '鑫服务已完结未采纳底表-分板', '中立客观-分板', '鑫服务待执行明细表0706', '未完结明细表0706', '鑫服务分数概览0706', '日度公示汇总表0706']
+
+新服务总数总览-总板 tabColor=None
+鑫服务完结底表-分板 tabColor=None
+鑫服务已完结未采纳底表-分板 tabColor=None
+中立客观-分板 tabColor=None
+鑫服务待执行明细表0706 tabColor=<openpyxl.styles.colors.Color object>
+Parameters:
+rgb='00ADD8E6', indexed=None, auto=None, theme=None, tint=0.0, type='rgb'
+未完结明细表0706 tabColor=<openpyxl.styles.colors.Color object>
+Parameters:
+rgb='00ADD8E6', indexed=None, auto=None, theme=None, tint=0.0, type='rgb'
+鑫服务分数概览0706 tabColor=<openpyxl.styles.colors.Color object>
+Parameters:
+rgb='00ADD8E6', indexed=None, auto=None, theme=None, tint=0.0, type='rgb'
+日度公示汇总表0706 tabColor=<openpyxl.styles.colors.Color object>
+Parameters:
+rgb='00ADD8E6', indexed=None, auto=None, theme=None, tint=0.0, type='rgb'
+
+日度公示汇总表0706 MaxRow=29
+Row1: 序号 | 理财师 | 日期 | 未完结 | 本月逾期 | 未完结可做功 | 未采纳 | 今天+未来3日将逾期 | 今天到期 | 未过期待完结总数 | 预期完结率 | 未逾期未执行数
+Row2: 1 | 李梦颖 | 2026-07-06 | 35 | 20 | 15 | 18 | 12 | 0 | 15 | 86.11% | 0
+Row3: 2 | 傅昕龙 | 2026-07-06 | 23 | 10 | 13 | 6 | 6 | 0 | 13 | 93.24% | 0
+Row4: 3 | 李波 | 2026-07-06 | 16 | 6 | 10 | 5 | 7 | 0 | 10 | 93.33% | 0
+Row5: 4 | 黄廷霖 | 2026-07-06 | 14 | 4 | 10 | 1 | 3 | 0 | 10 | 95.70% | 0
+Colored cells in daily: 0
+
+鑫服务分数概览0706 pink cells (first 30 rows): 71
+Legend Row40: 领杭卓越
+Legend Row41: 领杭卓越
+Legend Row43: 标注标准说明
+Legend Row45: 新服务时机预期水位分(U列)：
+Legend Row46:   未达标标注浅粉色
+Legend Row48: 水位分(E列)：
+Legend Row49:   未达标标注浅粉色
+Legend Row51: 中立客观分(O列)：
+Legend Row52:   未达标标注浅粉色
+Legend Row54: 鑫服务时机完结率(K列)：
+Legend Row55:   后6名标注浅粉色
+Legend Row57: 鑫服务时机要点平均采纳率(L列)：
+Legend Row58:   低于90%标注浅粉色

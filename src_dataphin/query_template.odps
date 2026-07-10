@@ -1,0 +1,39 @@
+--ODPS_SQL
+--Date: {date}
+--Description: {description}
+--关联表: {table_name}
+--创建者: {creator}
+--注意: {notes}
+
+SET odps.sql.type.system.odps2 = true;
+
+-- =================================================================
+-- 查询：{query_name}
+-- =================================================================
+-- @功能说明:
+--   {function_description}
+--
+-- @关键字段说明:
+--   - {field1}: {description1}
+--   - {field2}: {description2}
+--
+-- @预期结果:
+--   {expected_result}
+--
+-- @不符预期分析:
+--   - {troubleshooting1}
+--   - {troubleshooting2}
+
+SELECT
+    {select_fields}
+FROM
+    {table_name}
+WHERE
+    -- 🟥 根据实际需求调整分区范围
+    dt >= '{start_date}'
+    AND dt <= '{end_date}'
+    -- 🟥 筛选条件
+    {where_conditions}
+ORDER BY
+    {order_by}
+;

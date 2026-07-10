@@ -1,0 +1,41 @@
+(self, rFont=None, charset=None, family=None, b=None, i=None, strike=None, outline=None, shadow=None, condense=None, extend=None, color=None, sz=None, u=None, vertAlign=None, scheme=None)
+
+Font for inline text because, yes what you need are different objects with the same elements but different constraints.
+
+
+InlineFont attributes:
+UNDERLINE_DOUBLE
+UNDERLINE_DOUBLE_ACCOUNTING
+UNDERLINE_SINGLE
+UNDERLINE_SINGLE_ACCOUNTING
+b
+bold
+charset
+color
+condense
+extend
+family
+from_tree
+i
+idx_base
+italic
+name
+namespace
+outline
+rFont
+scheme
+shadow
+size
+strike
+strikethrough
+sz
+tagname
+to_tree
+u
+underline
+vertAlign
+
+Try creating InlineFont:
+Failed r+font: name 'Font' is not defined
+Failed r: InlineFont.__init__() got an unexpected keyword argument 'r'
+Failed text+font: name 'Font' is not defined

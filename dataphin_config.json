@@ -1,0 +1,24 @@
+{
+  "project": {
+    "name": "efi_tech",
+    "id": "184528203"
+  },
+  "connection": {
+    "endpoint": "http://service.odps.aliyun.com/api",
+    "tunnel_endpoint": "http://dt.odps.aliyun.com",
+    "project_name": "efi_tech"
+  },
+  "default_settings": {
+    "odps2_mode": true,
+    "timezone": "Asia/Shanghai",
+    "sql_type": "odps"
+  },
+  "query_settings": {
+    "max_rows": 10000,
+    "timeout": 300,
+    "retry_times": 3
+  },
+  "common_tables": {
+    "理财师沟通聚合明细日表": "efi_tech.finadvisor_communicate_aggregate_detail_dd"
+  }
+}

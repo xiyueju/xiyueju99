@@ -1,0 +1,72 @@
+--ODPS_SQL
+--Date: 2026-07-08
+--Description: 从 efi_tech.finadvisor_communicate_aggregate_detail_dd 调取理财师王龙兵(401211)与客户2088042974900520im的沟通记录
+--关联表: efi_tech.finadvisor_communicate_aggregate_detail_dd
+--创建者: 喜阅
+--注意: 无
+
+SET odps.sql.type.system.odps2 = true;
+
+-- =================================================================
+-- 查询：理财师王龙兵(401211)与客户2088042974900520的IM沟通记录
+-- =================================================================
+-- @功能说明:
+--   从理财师沟通聚合明细日表中，筛选理财师ID=401211 与用户ID=2088042974900520
+--   之间的沟通记录，按创建时间排序，展示完整对话内容。
+--
+-- @关键字段说明:
+--   - advisor_id: 理财师ID (401211 = 王龙兵)
+--   - user_id: 用户ID (2088042974900520)
+--   - text: 对话文本内容
+--   - sender_type: 1=C端(客户), 2=B端(理财师)
+--   - receiver_type: 1=C端(客户), 2=B端(理财师)
+--   - communicate_type: 沟通类型
+--   - channel: 渠道
+--   - create_time: 创建时间
+--
+-- @预期结果:
+--   返回双方所有IM对话记录，按时间正序排列，可清晰看到对话双方和内容
+--
+-- @不符预期分析:
+--   - 若结果为空：检查dt分区范围是否覆盖对话发生日期
+--   - 若user_id匹配不上：尝试 user_id LIKE '2088042974900520%'
+
+SELECT
+    dt,
+    communicate_type,
+    channel,
+    session_id,
+    client_msg_id,
+    advisor_id,
+    user_id,
+    sender_id,
+    CASE sender_type
+        WHEN '1' THEN '客户'
+        WHEN '2' THEN '理财师'
+        ELSE sender_type
+    END AS sender_role,
+    receiver_id,
+    CASE receiver_type
+        WHEN '1' THEN '客户'
+        WHEN '2' THEN '理财师'
+        ELSE receiver_type
+    END AS receiver_role,
+    text,
+    create_time,
+    send_type_name,
+    template_code,
+    withdraw_flag
+FROM
+    efi_tech.finadvisor_communicate_aggregate_detail_dd
+WHERE
+    -- 🟥 根据对话发生日期调整分区范围，以下为最近60天示例
+    dt >= '20260508'
+    AND dt <= '20260708'
+    -- 理财师ID
+    AND advisor_id = '401211'
+    -- 客户ID（🟥 若"im"是沟通类型而非ID一部分，去掉"im"）
+    AND user_id = '2088042974900520'
+ORDER BY
+    dt,
+    create_time
+;

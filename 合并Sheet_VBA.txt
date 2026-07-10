@@ -1,0 +1,194 @@
+Sub 合并选定Sheet到新表()
+    Dim wb As Workbook
+    Dim wsTarget As Worksheet
+    Dim targetSheetName As String
+    Dim selectedSheet As Variant
+    Dim sheetNames As String
+    Dim i As Long, j As Long, k As Long
+    Dim lastRow As Long, lastCol As Long
+    Dim prodDict As Object
+    Dim prodCount As Long
+    Dim sourceName As String
+    Dim foundRow As Long
+    Dim prodKey As Variant
+    Dim currentRow As Long
+    Dim prodName As String
+    Dim sheetNum As Long
+    Dim srcLastRow As Long
+    Dim headerName As String
+    Dim percentHeaders As Object
+    Dim colOffset As Long
+    Dim tempSheet As Worksheet
+    Dim dataFound As Boolean
+    Dim sourceValue As Variant
+    Dim sheetNums() As String
+    Dim validSheets() As Worksheet
+    
+    On Error Resume Next
+    Set wb = ThisWorkbook
+    If wb Is Nothing Then
+        MsgBox "无法获取工作簿", vbCritical
+        Exit Sub
+    End If
+    On Error GoTo 0
+    
+    ' 显示当前所有sheet名称供选择
+    sheetNames = "可选的Sheet有：" & vbCrLf
+    For i = 1 To wb.Sheets.Count
+        On Error Resume Next
+        If Not wb.Sheets(i) Is Nothing Then
+            sheetNames = sheetNames & i & ". " & wb.Sheets(i).Name & vbCrLf
+        End If
+        On Error GoTo 0
+    Next i
+    sheetNames = sheetNames & vbCrLf & "请输入要合并的Sheet编号，用逗号分隔（如：1,2,3）："
+    
+    selectedSheet = InputBox(sheetNames, "选择要合并的Sheet", "1,2,3")
+    
+    If selectedSheet = "" Or selectedSheet = False Then
+        MsgBox "已取消操作", vbInformation
+        Exit Sub
+    End If
+    
+    targetSheetName = "合并后重点产品表" & Format(Date, "YYYYMMDD")
+    
+    On Error Resume Next
+    Application.DisplayAlerts = False
+    Set tempSheet = wb.Sheets(targetSheetName)
+    If Not tempSheet Is Nothing Then
+        tempSheet.Delete
+    End If
+    Application.DisplayAlerts = True
+    On Error GoTo 0
+    
+    On Error Resume Next
+    Set wsTarget = wb.Sheets.Add(After:=wb.Sheets(wb.Sheets.Count))
+    If wsTarget Is Nothing Then
+        MsgBox "无法创建新工作表", vbCritical
+        Exit Sub
+    End If
+    wsTarget.Name = targetSheetName
+    On Error GoTo 0
+    If wsTarget.Name <> targetSheetName Then
+        MsgBox "无法重命名工作表", vbCritical
+        Exit Sub
+    End If
+    
+    sheetNums = Split(selectedSheet, ",")
+    ReDim validSheets(0 To UBound(sheetNums))
+    
+    Set prodDict = CreateObject("Scripting.Dictionary")
+    
+    For i = LBound(sheetNums) To UBound(sheetNums)
+        sheetNum = CLng(Trim(sheetNums(i)))
+        
+        On Error Resume Next
+        Set validSheets(i) = wb.Sheets(sheetNum)
+        If validSheets(i) Is Nothing Then
+            MsgBox "找不到Sheet编号 " & sheetNum, vbCritical
+            Exit Sub
+        End If
+        On Error GoTo 0
+        
+        On Error Resume Next
+        validSheets(i).Visible = xlSheetVisible
+        On Error GoTo 0
+        
+        lastRow = validSheets(i).Cells(validSheets(i).Rows.Count, 1).End(xlUp).Row
+        For j = 2 To lastRow
+            prodName = validSheets(i).Cells(j, 1).Value
+            If prodName <> "" And Not prodDict.Exists(prodName) Then
+                prodDict.Add prodName, True
+            End If
+        Next j
+    Next i
+    
+    lastCol = validSheets(0).Cells(1, validSheets(0).Columns.Count).End(xlToLeft).Column
+    
+    ' 构建表头
+    wsTarget.Cells(1, 1).Value = "产品名称"
+    
+    For i = LBound(sheetNums) To UBound(sheetNums)
+        wsTarget.Cells(1, 2 + i).Value = validSheets(i).Name
+    Next i
+    
+    colOffset = 5
+    
+    For j = 3 To lastCol
+        wsTarget.Cells(1, colOffset + j - 3).Value = validSheets(0).Cells(1, j).Value
+    Next j
+    
+    ' 百分比列的表头名称
+    Set percentHeaders = CreateObject("Scripting.Dictionary")
+    percentHeaders.Add "近一周收益率", True
+    percentHeaders.Add "近一月收益率", True
+    percentHeaders.Add "近一年收益率", True
+    percentHeaders.Add "今年以来收益率", True
+    percentHeaders.Add "成立以来收益率", True
+    percentHeaders.Add "近一年最大回撤", True
+    
+    ' 设置百分比列格式
+    For j = 3 To lastCol
+        headerName = validSheets(0).Cells(1, j).Value
+        If percentHeaders.Exists(headerName) Then
+            wsTarget.Columns(colOffset + j - 3).NumberFormat = "0.00%"
+        End If
+    Next j
+    
+    ' 填充数据
+    prodCount = 0
+    For Each prodKey In prodDict.Keys
+        prodCount = prodCount + 1
+        currentRow = prodCount + 1
+        prodName = prodKey
+        
+        wsTarget.Cells(currentRow, 1).Value = prodName
+        
+        ' 来源标识列
+        For i = LBound(sheetNums) To UBound(sheetNums)
+            sourceName = validSheets(i).Name
+            foundRow = 0
+            
+            srcLastRow = validSheets(i).Cells(validSheets(i).Rows.Count, 1).End(xlUp).Row
+            For k = 2 To srcLastRow
+                If validSheets(i).Cells(k, 1).Value = prodName Then
+                    foundRow = k
+                    Exit For
+                End If
+            Next k
+            
+            If foundRow > 0 Then
+                wsTarget.Cells(currentRow, 2 + i).Value = validSheets(i).Name
+            Else
+                wsTarget.Cells(currentRow, 2 + i).Value = ""
+            End If
+        Next i
+        
+        ' 共同列数据
+        For j = 3 To lastCol
+            If wsTarget.Cells(1, colOffset + j - 3).Value <> "" Then
+                dataFound = False
+                sourceValue = ""
+                
+                For i = LBound(sheetNums) To UBound(sheetNums)
+                    srcLastRow = validSheets(i).Cells(validSheets(i).Rows.Count, 1).End(xlUp).Row
+                    For k = 2 To srcLastRow
+                        If validSheets(i).Cells(k, 1).Value = prodName Then
+                            sourceValue = validSheets(i).Cells(k, j).Value
+                            dataFound = True
+                            Exit For
+                        End If
+                    Next k
+                    If dataFound Then Exit For
+                Next i
+                
+                wsTarget.Cells(currentRow, colOffset + j - 3).Value = sourceValue
+            End If
+        Next j
+    Next prodKey
+    
+    wsTarget.Columns.AutoFit
+    
+    MsgBox "合并完成！" & vbCrLf & "已合并 " & UBound(sheetNums) + 1 & " 个Sheet" & vbCrLf & "总计 " & prodCount & " 个产品", vbInformation
+    
+End Sub

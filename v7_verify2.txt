@@ -1,0 +1,10 @@
+Last data row: 41
+Bottom 6 of completion rate:
+  Row6: 张玲玲 = 0.4000 (40.00%)
+  Row14: 刘宇欣 = 0.5500 (55.00%)
+  Row28: 韩宝珠 = 0.5833 (58.33%)
+  Row18: 李梦颖 = 0.7569 (75.69%)
+  Row24: 黄东明 = 0.7647 (76.47%)
+  Row21: 姜晨琛 = 0.7826 (78.26%)
+
+Adoption rate < 90%: 23 cells marked
